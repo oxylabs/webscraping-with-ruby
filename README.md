@@ -12,15 +12,34 @@
 
 [<img src="https://img.shields.io/static/v1?label=&message=Ruby&color=brightgreen" />](https://github.com/topics/ruby) [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping)
 
+- [What is web scraping with Ruby?](#what-is-web-scraping-with-ruby)
 - [Installing Ruby](#installing-ruby)
 - [Scraping static pages](#scraping-static-pages)
 - [Scraping dynamic pages](#scraping-dynamic-pages)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 Ruby is a time-tested, open-source programming language. Its first version was released in 1996, while the latest major iteration 3 was dropped in 2020. This article covers tools and techniques for web scraping with Ruby that work with the latest version 3.
 
 We’ll begin with a step-by-step overview of scraping static public web pages first and shift our focus to the means of scraping dynamic pages. While the first approach works with most websites, it will not function with the dynamic pages that use JavaScript to render the content. To handle these sites, we’ll look at headless browsers.
 
 For a detailed explanation, see our [blog post](https://oxylabs.io/blog/web-scraping-with-ruby?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877).
+
+## What is web scraping with Ruby?
+
+Web scraping with Ruby means fetching public web pages from a Ruby program and turning their HTML
+into data you can use. The language has had the pieces for a long time: HTTParty for the requests,
+Nokogiri for the parsing, and Selenium WebDriver for the pages that only exist once JavaScript has
+run.
+
+Which of those you need depends on the target. A server-rendered page can be fetched and parsed in
+a handful of lines — no browser involved — and that covers most of the web. A page that builds
+itself in the browser returns almost nothing to an HTTP client, and needs a real browser or a
+service that renders on your behalf. This guide takes both routes in turn, finishing with
+pagination and a CSV export.
 
 ## Installing Ruby
 
@@ -73,8 +92,6 @@ end
 require 'nokogiri'
 document = Nokogiri::HTML4(response.body)
 ```
-
-![](https://oxylabs.io/blog/images/2021/12/book_container.png)
 
 ```ruby
 games = []
@@ -145,8 +162,6 @@ driver = Selenium::WebDriver.for(:chrome)
 document = Nokogiri::HTML(driver.page_source)
 ```
 
-![](https://oxylabs.io/blog/images/2021/12/quotes_to_scrape.png)
-
 ```ruby
 quotes = []
 quote_elements = driver.find_elements(css: '.quote')
@@ -190,3 +205,58 @@ end
 ```
 
 If you wish to find out more about web scraping with Ruby, see our [blog post](https://oxylabs.io/blog/web-scraping-with-ruby?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877).
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Installing Ruby | Getting a current Ruby and the gems the examples need on macOS, Windows or Linux |
+| Static pages | An HTTP request with HTTParty and the response body handed to Nokogiri |
+| Parsing | CSS selectors used to pull titles, prices and links out of the document |
+| Dynamic pages | Selenium WebDriver driving a real browser for content that JavaScript builds |
+| Pagination | A loop that follows page links until the listing runs out |
+| Exporting | Collected rows written to a CSV file with Ruby's standard library |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Which gems do I need?
+
+`httparty` for requests and `nokogiri` for parsing cover static pages. Add `selenium-webdriver` and a browser driver for dynamic ones. Everything else used here — `csv` included — ships with Ruby's standard library.
+
+### Nokogiri or Selenium — which should I reach for?
+
+Start with Nokogiri. If the values you want are present in the HTML the server returns, a browser adds seconds and memory for nothing. Switch to Selenium only when the page is empty without JavaScript, which the first request will tell you immediately.
+
+### How do I handle pagination?
+
+Follow the next-page link until it stops appearing, or build the page URLs yourself when they follow a predictable pattern. The dynamic-pages section does the latter, requesting each page in turn and appending the rows to one collection.
+
+### Can I use a proxy from Ruby?
+
+Yes — HTTParty takes `http_proxyaddr`, `http_proxyport`, `http_proxyuser` and `http_proxypass`, and Selenium accepts proxy settings through browser options. See [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877) for the credentials these expect.
+
+### What if the page blocks my requests?
+
+Slow down first — most limits are about rate rather than identity. Beyond that, rotate the address the requests come from, or hand the fetching to [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877), which manages rendering, retries and IP selection and returns finished HTML.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877)
+- [Web scraping with Ruby](https://oxylabs.io/blog/web-scraping-with-ruby?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877) — the full write-up
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877) and the [proxies documentation](https://developers.oxylabs.io/products/proxies?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=webscraping-with-ruby&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
